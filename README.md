@@ -54,11 +54,12 @@ This is a personal preservation project, not affiliated with the publisher. It c
    cd C:\LDPlayer\LDPlayer9
    copy "$env:USERPROFILE\.mitmproxy\mitmproxy-ca-cert.pem" "$env:TEMP\<hash>.0"
    .\adb.exe push "$env:TEMP\<hash>.0" /sdcard/<hash>.0
-   .\adb.exe shell "su -c 'mount -o remount,rw /system'"
+   .\adb.exe shell "su -c 'mount -o remount,rw /system 2>/dev/null || mount -o remount,rw /'"
    .\adb.exe shell "su -c 'cp /sdcard/<hash>.0 /system/etc/security/cacerts/<hash>.0'"
    .\adb.exe shell "su -c 'chmod 644 /system/etc/security/cacerts/<hash>.0'"
    .\adb.exe shell "ls -l /system/etc/security/cacerts/<hash>.0"
    ```
+   The remount line covers both kinds of instance. On LDPlayer 9's Android 9 instances `/system` is part of the root filesystem (system-as-root), so `mount -o remount,rw /system` alone fails with `'/system' not in /proc/mounts` and the line remounts `/` instead.
 5. Restart the instance and run the `ls` line again. The file must still be there.
 6. If Windows Firewall asks, allow `mitmweb` on private networks, so the emulator can reach port 8080.
 
@@ -286,6 +287,7 @@ The first-launch recording is covered in **Before you start**. The same method f
 |---|---|
 | `adb devices` shows nothing | ADB debugging is off for that instance, or the instance isn't running |
 | `su: not found`, or `Read-only file system` when installing the certificate | Root permission or the writable system disk setting is off for that instance. Fix it and restart |
+| `mount: '/system' not in /proc/mounts` | The instance uses system-as-root (Android 9 and later). Remount `/` instead of `/system`; the remount line in **Emulator setup** already does this |
 | Nothing shows up in mitmweb | Wrong PC address in the proxy setting, or the firewall blocks port 8080 |
 | TLS handshake errors in mitmweb naming the game's hosts | The certificate isn't installed as a system certificate |
 | TLS errors naming `middledata.ldplayer.net` | LDPlayer's own traffic. Ignore it |
