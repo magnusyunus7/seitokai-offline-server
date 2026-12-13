@@ -17,6 +17,12 @@ This is a personal preservation project, not affiliated with the publisher. It c
 - Blocks the ad network, so ad buttons show the game's own "no ads available" message instead of loading forever.
 - Passes everything else (analytics, Google, and so on) through unchanged.
 
+## Video guide
+
+A walkthrough from cloning the repo to playing on the offline server: emulator settings, the system certificate, the first-launch recording and the first run.
+
+[VIDEO_URL](https://github.com/user-attachments/assets/d443f18d-4e2a-4b6d-ba49-0bef56da6f44)
+
 ## Quick start
 
 1. Install the game on the emulator and set the emulator up (see **Emulator setup**).
